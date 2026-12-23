@@ -17,7 +17,7 @@ const folder = fileURLToPath(new URL("../public/pictures/", import.meta.url));
 const computer = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 
-// `ready` is what each picture is about. For an open message that is its text, which has a font of its own.
+// `ready` is the last thing to appear in each picture. For an open message that is its text, which has a font of its own.
 const pictures = [
   {
     name: "inbox-computer",
@@ -49,8 +49,6 @@ const take = async ({ name, story, device, ready }, mode) => {
   });
   const page = await context.newPage();
   await page.goto(`${storybook}/iframe.html?id=${story}&viewMode=story&globals=theme:${mode}`);
-  // A story checks its own screen after its clicks and requests; a failed check never reaches "finished".
-  await page.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.currentRender?.phase === "finished");
   await page.locator(ready).first().waitFor();
   await page.evaluate(() => document.fonts.ready);
   const file = `${folder}${name}-${mode}.webp`;
