@@ -1,11 +1,8 @@
-// Blocks that wait for a part of Remit to work on app.remit.email. Set one to true to show it.
+// Parts of the text that aren't true yet on app.remit.email. https://github.com/remit-mail/homepage/issues/1 says when
+// each one goes on, and what to change in the text first.
 export const blocks = {
-  // Waits for the limits of the spam check. Then also name the warnings in the last paragraph of "Run it yourself".
   warnings: false,
-  // Signing in with Google, for calendars.
   googleCalendar: false,
-  // Signing in with Google, for mail. Needs googleCalendar. Its last "How long" sentence changes once
-  // https://github.com/remit-mail/reader/issues/1819 is fixed and released.
   googleMail: false,
 };
 
