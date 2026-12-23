@@ -1,0 +1,13 @@
+---
+import { operator } from "@/site";
+import EmailLink from "./EmailLink.astro";
+import Open from "./Open.astro";
+
+interface Props {
+  field: "name" | "email";
+}
+const { field } = Astro.props;
+---
+
+{field === "name" && (operator.name || <Open what="name of the person or company" />)}
+{field === "email" && (operator.email ? <EmailLink /> : <Open what="email address" />)}

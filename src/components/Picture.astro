@@ -1,0 +1,38 @@
+---
+// A picture of Remit in the visitor's own mode. A window from 768px gets the computer, a phone the phone.
+// npm-scripts/pictures.mjs downloads the files.
+interface Props {
+  name: string;
+  alt: string;
+  caption: string;
+  phoneOnly?: boolean;
+  first?: boolean;
+}
+const { name, alt, caption, phoneOnly = false, first = false } = Astro.props;
+const dark = "(prefers-color-scheme: dark)";
+const wide = "(min-width: 768px)";
+const file = (device: string, mode: string) => `/pictures/${name}-${device}-${mode}.webp`;
+---
+
+<figure class="min-w-0">
+  <picture>
+    {
+      !phoneOnly && (
+        <Fragment>
+          <source media={`${wide} and ${dark}`} srcset={file("computer", "dark")} width="2880" height="1800" />
+          <source media={wide} srcset={file("computer", "light")} width="2880" height="1800" />
+        </Fragment>
+      )
+    }
+    <source media={dark} srcset={file("phone", "dark")} width="1170" height="2532" />
+    <img
+      src={file("phone", "light")}
+      alt={alt}
+      width="1170"
+      height="2532"
+      loading={first ? "eager" : "lazy"}
+      class:list={["h-auto w-full max-w-80 rounded-2xl shadow-lift ring-1 ring-foreground/10", !phoneOnly && "md:max-w-[90rem]"]}
+    />
+  </picture>
+  <figcaption class="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
+</figure>

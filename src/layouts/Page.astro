@@ -1,0 +1,56 @@
+---
+import "@/styles/global.css";
+import EmailLink from "@/components/EmailLink.astro";
+import { operator } from "@/site";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const source = "https://github.com/remit-mail/reader";
+const link = "flex min-h-11 items-center hover:underline underline-offset-4";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <script is:inline src="/mode.js"></script>
+  </head>
+  <body class="wash min-h-dvh font-sans text-body font-body tracking-body text-foreground">
+    <div class="px-4 md:px-10">
+      <header class="flex flex-wrap items-center gap-x-6 py-3 md:py-5">
+        <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-medium">
+          <img src="/logo.svg" alt="" width="28" height="28" />Remit
+        </a>
+        <nav aria-label="Main" class="flex flex-wrap gap-x-4 text-sm md:gap-x-5 md:text-body">
+          <a class={link} href="/#run-it-yourself">Run it yourself</a>
+          <a class={link} href="/privacy">Privacy</a>
+          <a class={link} href={source}>Source code</a>
+          <a class={link} href="https://app.remit.email">Sign in</a>
+        </nav>
+      </header>
+      <main class="flex flex-col gap-14 pt-8 pb-20 md:gap-20 md:pt-14"><slot /></main>
+      <footer class="flex flex-wrap gap-x-6 pb-10 text-sm text-muted-foreground">
+        <a class={link} href="/privacy">Privacy</a>
+        <a class={link} href={source}>Source code</a>
+        <a class={link} href={`${source}/blob/main/LICENSE`}>MIT license</a>
+        {
+          operator.email ? (
+            <EmailLink class={link}>Contact</EmailLink>
+          ) : (
+            <a class={link} href="/privacy">
+              Contact
+            </a>
+          )
+        }
+      </footer>
+    </div>
+  </body>
+</html>

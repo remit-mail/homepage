@@ -1,0 +1,117 @@
+import LinkButton from "@/components/LinkButton.astro";
+import Picture from "@/components/Picture.astro";
+import Section from "@/components/Section.astro";
+import { blocks } from "@/site";
+import GoogleCalendar from "./home-google-calendar.mdx";
+import GoogleMail from "./home-google-mail.mdx";
+import Warnings from "./home-warnings.mdx";
+
+<div class="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[26rem_minmax(0,1fr)]">
+<div class="prose">
+
+# Remit is an email program for the mailbox you already have
+
+Remit shows your mail and your calendar in the browser, on a computer and on a phone. You read, search, sort and send your mail there.
+
+Your mail stays at your provider. Remit connects to it over IMAP and SMTP, and keeps a copy to show and search.
+
+Remit is open source. You run it on your own server, or you use app.remit.email if you have an invitation.
+
+<div class="flex flex-wrap items-start gap-3 pt-2">
+  <LinkButton href="#run-it-yourself">Run it yourself</LinkButton>
+  <div>
+    <LinkButton href="https://app.remit.email" variant="secondary">Sign in</LinkButton>
+    <div class="mt-1 text-sm text-muted-foreground">By invitation only</div>
+  </div>
+</div>
+
+</div>
+
+<Picture
+  name="inbox"
+  alt="The unified inbox in Remit, with made-up mail"
+  caption="The unified inbox shows two mailboxes in one list."
+  first
+/>
+</div>
+
+<Section title="All your mailboxes in one list">
+
+Add more than one mailbox and read them together. On app.remit.email they share one list, the unified inbox. The version you install puts the same mail in groups, by label.
+
+The settings for iCloud, Yahoo, AOL, Fastmail and Gmail are filled in for you. These five ask for an app password, which you create in your account there. For other providers Remit finds the settings, or you type them in. Outlook works on your own server, once you set up signing in with Microsoft there. It doesn't work on app.remit.email.
+
+</Section>
+
+<Section title="Find and sort your mail">
+
+Search covers the subject, the sender and the text of your mail.
+
+Remit labels newsletters, marketing, automated mail and receipts. Built-in rules choose the label. You can connect an AI service to do it instead, and the person who runs your server can connect one for everyone.
+
+Filters move mail to a folder or give it a label of your own. A filter runs once, always, or until a date you pick.
+
+When you report a message as spam, it goes to your spam folder. New mail from that sender goes there too, unless one of your filters moves it. Remit can also move mail there that a connected AI service judges to be spam or phishing.
+
+</Section>
+
+{blocks.warnings && <Warnings />}
+
+<Section title="A calendar next to your mail">
+
+See a day, a week, a month or a year, or a list of what is coming. An invitation in your mail shows up as a card. You add it to your calendar from that card.
+
+You can share a calendar through a secret link, and turn that link off later.
+
+<Picture name="calendar" alt="The calendar in Remit, with made-up events" caption="The calendar in Remit." />
+
+</Section>
+
+<Section title="Connect an assistant">
+
+An AI assistant such as Claude can work with your mail after you allow it. Remit first lists what the assistant asks for, such as reading your mail. You can disconnect it at any time. On your own server this is off until you switch it on.
+
+</Section>
+
+<Section title="On your phone">
+
+Remit works in the browser of your phone. On app.remit.email you can also install it as an app, and keep the mail you open readable without a connection.
+
+</Section>
+
+<Section title="Run it yourself" id="run-it-yourself">
+
+You need a Linux server (amd64) with Docker or Podman, and the Compose plugin version 2.30 or newer. Remit is sized for 2 processor cores and 4 GB of memory.
+
+Put your own domain in this command and run it on the server:
+
+```
+curl -fsSL https://raw.githubusercontent.com/remit-mail/reader/main/install.sh \
+  | bash -s -- --origin https://mail.example.com
+```
+
+1. Open your domain in the browser and create your account.
+2. Run `remit sign-up off` on the server. After that, nobody else can create an account.
+3. Add your mailbox in Settings.
+
+Your browser warns about the certificate at first. The install guide says how to trust it or use another one.
+
+app.remit.email runs newer code than the version you install (v0.12.1). The unified inbox and reading without a connection are on app.remit.email only.
+
+<LinkButton href="https://remit-mail.github.io/reader/getting-started/install/">Read the install guide</LinkButton>
+
+</Section>
+
+<Section title="What happens to your mail">
+
+Remit stores a copy of your mail. On your own server that copy is on your own disk. For app.remit.email it's at Cloudflare, the company that hosts it.
+
+Images from the internet stay blocked until you load them. Loading an image can tell the sender that you opened the mail.
+
+The [privacy page](/privacy) says who can see your mail and how to have it deleted.
+
+</Section>
+
+{blocks.googleCalendar && <GoogleCalendar />}
+
+{blocks.googleMail && <GoogleMail />}
