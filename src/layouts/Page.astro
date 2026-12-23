@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import EmailLink from "@/components/EmailLink.astro";
 import { operator } from "@/site";
 
 interface Props {
@@ -40,7 +41,15 @@ const link = "flex min-h-11 items-center hover:underline underline-offset-4";
         <a class={link} href="/privacy">Privacy</a>
         <a class={link} href={source}>Source code</a>
         <a class={link} href={`${source}/blob/main/LICENSE`}>MIT license</a>
-        <a class={link} href={operator.email ? `mailto:${operator.email}` : "/privacy"}>Contact</a>
+        {
+          operator.email ? (
+            <EmailLink class={link}>Contact</EmailLink>
+          ) : (
+            <a class={link} href="/privacy">
+              Contact
+            </a>
+          )
+        }
       </footer>
     </div>
   </body>

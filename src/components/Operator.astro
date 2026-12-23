@@ -1,5 +1,6 @@
 ---
 import { operator } from "@/site";
+import EmailLink from "./EmailLink.astro";
 import Open from "./Open.astro";
 
 interface Props {
@@ -9,15 +10,4 @@ const { field } = Astro.props;
 ---
 
 {field === "name" && (operator.name || <Open what="name of the person or company" />)}
-{
-  field === "email" &&
-    (operator.email ? (
-      <Fragment>
-        <Fragment set:html="<!--email_off-->" />
-        <a href={`mailto:${operator.email}`}>{operator.email}</a>
-        <Fragment set:html="<!--/email_off-->" />
-      </Fragment>
-    ) : (
-      <Open what="email address" />
-    ))
-}
+{field === "email" && (operator.email ? <EmailLink /> : <Open what="email address" />)}

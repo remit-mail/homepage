@@ -1,0 +1,12 @@
+---
+// The comments keep Cloudflare from rewriting the address into a script.
+import { operator } from "@/site";
+
+interface Props {
+  class?: string;
+}
+---
+
+<Fragment set:html="<!--email_off-->" /><a href={`mailto:${operator.email}`} class={Astro.props.class}
+  ><slot>{operator.email}</slot></a
+><Fragment set:html="<!--/email_off-->" />

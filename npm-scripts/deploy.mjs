@@ -5,8 +5,10 @@
 //   HOMEPAGE_HOSTNAME           the domain the site answers on; without it this is a preview on workers.dev
 //   HOMEPAGE_REDIRECT_HOSTNAME  a domain that redirects there
 //   HOMEPAGE_ZONE_ID            the zone of both domains
+//
+// wrangler.json is the preview: static files, no code. A domain adds the Worker in front of them.
 import { spawnSync } from "node:child_process";
-import { appendFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const need = (name) => {
   if (!process.env[name]) throw new Error(`the build variable ${name} is not set`);
@@ -28,13 +30,12 @@ if (process.env.HOMEPAGE_HOSTNAME) {
 
   const hostname = process.env.HOMEPAGE_HOSTNAME;
   const zone_id = need("HOMEPAGE_ZONE_ID");
+  const base = JSON.parse(readFileSync("wrangler.json", "utf8"));
   const config = {
-    name: "remit-homepage",
+    ...base,
     main: "src/worker.ts",
-    compatibility_date: "2026-12-01",
     workers_dev: false,
-    preview_urls: false,
-    assets: { directory: "dist", binding: "ASSETS", run_worker_first: true },
+    assets: { ...base.assets, binding: "ASSETS", run_worker_first: true },
     routes: [hostname, need("HOMEPAGE_REDIRECT_HOSTNAME")].map((pattern) => ({
       pattern,
       custom_domain: true,
@@ -44,9 +45,6 @@ if (process.env.HOMEPAGE_HOSTNAME) {
   };
   writeFileSync("wrangler.generated.json", JSON.stringify(config, null, 2));
   args.push("--config", "wrangler.generated.json");
-} else {
-  // The last rule in public/_headers covers every path.
-  appendFileSync("dist/_headers", "  X-Robots-Tag: noindex\n");
 }
 
 const { status } = spawnSync("npx", ["wrangler", ...args, ...process.argv.slice(2)], { stdio: "inherit", env });
