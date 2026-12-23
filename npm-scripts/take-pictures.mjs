@@ -29,7 +29,7 @@ const pictures = [
     name: "inbox-phone",
     story: "playground-shipped-mail-unified-inbox--phone",
     device: phone,
-    ready: "text=Q3 planning",
+    ready: "text=6 unread",
   },
   { name: "calendar-computer", story: "calendar-screen--idle", device: computer, ready: "text=Roadmap review" },
   { name: "calendar-phone", story: "calendar-screen--phone-day", device: phone, ready: "text=Roadmap review" },
