@@ -1,0 +1,12 @@
+---
+import type { VariantProps } from "class-variance-authority";
+import { buttonVariants } from "@/components/ui/button";
+
+interface Props {
+  href: string;
+  variant?: VariantProps<typeof buttonVariants>["variant"];
+}
+const { href, variant } = Astro.props;
+---
+
+<a href={href} class={buttonVariants({ variant, className: "h-11 px-4 text-body no-underline" })}><slot /></a>

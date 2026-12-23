@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+}
+const { title, id } = Astro.props;
+---
+
+<section id={id} class="grid scroll-mt-4 gap-x-12 gap-y-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+  <h2 class="text-xl leading-title font-heading text-balance">{title}</h2>
+  <div class="prose min-w-0"><slot /></div>
+</section>

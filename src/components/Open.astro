@@ -1,0 +1,9 @@
+---
+// A mark for an answer the text still waits for. The deploy to a real domain fails while one is on a page.
+interface Props {
+  what?: string;
+}
+const { what } = Astro.props;
+---
+
+<mark class="tint rounded-md px-1.5 py-0.5 font-medium [--c:var(--fabric-warn)]">[OPEN{what && `: ${what}`}]</mark>

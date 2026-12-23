@@ -1,0 +1,17 @@
+import Section from "@/components/Section.astro";
+
+<Section title="Google data and why it's needed">
+
+Sign in with Google, pick Calendar, and your Google calendars show in Remit. An event you add or change in Remit is saved at Google too.
+
+Remit asks Google for these permissions:
+
+- **Your email** (`openid email`), to know which Google account signed in.
+- **The list of your calendars** (`calendar.calendarlist.readonly`), to show their names and colours.
+- **Your events** (`calendar.events`), to show them, and to save it at Google when you make, change, delete or answer one.
+
+Remit keeps a copy of your calendars and events on the server you use. How to remove that copy, and who else can get it, is on the [privacy page](/privacy).
+
+On your own server you first make your own sign-in client at Google.
+
+</Section>

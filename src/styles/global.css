@@ -1,0 +1,65 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+/* A copy of Fabric's starter-kit/src/styles/tokens.css; keep it in step. */
+@import "./tokens.css";
+
+/* The text in src/text, coloured with the tokens. */
+@layer components {
+  .prose {
+    > :is(p, ul, ol) {
+      max-width: var(--container-2xl);
+    }
+    > * + * {
+      margin-top: --spacing(4);
+    }
+    h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-weight-title);
+      line-height: var(--leading-title);
+      text-wrap: balance;
+    }
+    a:not([class]) {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong {
+      font-weight: var(--font-weight-label);
+    }
+    :is(ul, ol) {
+      padding-left: --spacing(5);
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li {
+      margin-top: --spacing(2);
+    }
+    li::marker {
+      color: var(--color-faint);
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      overflow-wrap: anywhere;
+    }
+    :not(pre) > code {
+      border-radius: var(--radius-md);
+      background: var(--color-muted);
+      padding: 1px --spacing(1.5);
+    }
+    pre {
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      background: var(--color-card);
+      padding: --spacing(4);
+      box-shadow: var(--shadow-soft);
+    }
+  }
+}

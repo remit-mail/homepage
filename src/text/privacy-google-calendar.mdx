@@ -1,0 +1,20 @@
+import Section from "@/components/Section.astro";
+
+<Section title="Google calendar data">
+
+Signing in with Google and picking Calendar gives Remit data from your Google account.
+
+- **What Remit reads:** your Google email, the names and colours of the calendars in your list, and the events in them with their guests.
+- **What it's for:** to show your calendars, and to save your own changes and answers at Google.
+- **What is stored:** all this, changes on their way to Google, and a token to sign in there again. Remit does not store the access tokens, which last about an hour.
+- **How it's protected:** Remit encrypts the token, with a separate key for each person. Cloudflare encrypts the rest.
+- **Who can get it:** the operator and Cloudflare, as described above. An AI assistant can, if you connect one and allow it. So can people you send a calendar link. The AI service that sorts mail never gets your events.
+- **How long:** until an event is gone at Google, or until you take Google out of Remit. A backup can hold it for 30 days more.
+
+**How to remove it.** Open the account in Settings and disconnect Google, or remove the account. Remit then deletes the token, its copy of your Google calendars and any change that is still waiting. At Google everything stays. You take back the permission yourself, on Google's [page with connected apps](https://myaccount.google.com/connections).
+
+Remit does not sell Google data, does not use it for ads and does not train AI models with it.
+
+Remit's use of information received from Google Workspace scopes will adhere to the [Google User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the [Limited Use requirements](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes).
+
+</Section>

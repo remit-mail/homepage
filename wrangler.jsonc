@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The preview: static files on workers.dev, no code. npm-scripts/deploy.mjs adds the domain when it has one.
+  "name": "remit-homepage",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "dist" }
+}

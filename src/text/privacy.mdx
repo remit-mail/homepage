@@ -1,0 +1,105 @@
+import Open from "@/components/Open.astro";
+import Operator from "@/components/Operator.astro";
+import Section from "@/components/Section.astro";
+import { blocks, privacyLastChanged } from "@/site";
+import GoogleCalendar from "./privacy-google-calendar.mdx";
+import GoogleMail from "./privacy-google-mail.mdx";
+
+<div class="prose max-w-2xl">
+
+# Privacy
+
+This page says what Remit does with your data on app.remit.email. The operator is <Operator field="name" />. Questions go to <Operator field="email" />.
+
+Remit is open source, so other people run it on their own servers too. The operator of such a server decides about your data there.
+
+Last changed: {privacyLastChanged || <Open what="the date this page goes public" />}
+
+</div>
+
+<Section title="What is stored">
+
+- Your mail: a copy of the messages, folders and attachments in the mailboxes you connect, and an index to search them.
+- Your drafts, and a list of contacts made from your mail.
+- Your settings, filters, labels and calendars.
+- The password or sign-in token of each mailbox you connect.
+- Your sign-in details: your name, your email, a hash of your password, your passkeys and the secret of your authenticator app.
+- For each time you sign in: the time, your IP and the type of browser.
+
+Remit uses this to run your mail and calendar and to protect your account.
+
+</Section>
+
+<Section title="Where it's stored">
+
+app.remit.email runs at Cloudflare, and Cloudflare stores all this. Remit asks Cloudflare to keep your sign-in details, settings and calendars in Western Europe. It asks the same for your messages and attachments. The search index, with the text of each mail, has no fixed region.
+
+If you choose to read mail without a connection, your browser also keeps the mail you open. You remove it in Settings, under Advanced.
+
+</Section>
+
+<Section title="Who can see it">
+
+- **You**, and an AI assistant you connect. It gets what you allow.
+- **The operator.** Remit has no screen that opens the mail of someone else. The operator sees email addresses, sign-ins and the settings for the AI service. With access to the Cloudflare account, the operator can technically read stored mail.
+- **Cloudflare**, which stores the data, handles every visit and delivers the emails about signing in.
+- **Your mail provider.** What you send, move or delete in Remit happens there too.
+- **Anyone with the secret link of a calendar you share**, until you turn the link off.
+- **An AI service**, when one is set up. The next part says what it gets.
+
+</Section>
+
+<Section title="When an AI service sorts your mail">
+
+Remit can ask an AI service to label new mail and to judge if a mail is spam. That happens when you set one up in Settings, under Mail classification, or when the operator sets one up for everyone. The same place shows if a service is on and which one, and you can turn it off there for yourself.
+
+For each mail the service gets the sender, the people in the To field, the subject and the date. It also gets the mailing list details, the result of Remit's sender checks and the first 1,500 words of the text. Attachments stay in Remit. The service gets an older mail when you ask Remit to check that mail again.
+
+{/* If a service is on for everyone, this replaces the mark: On app.remit.email that service is (company), in (country). If none is on, only remove the mark. */}
+
+<p><Open /></p>
+
+</Section>
+
+<Section title="What other servers get">
+
+- When you load the images in a mail, app.remit.email fetches them for you. The server with the images sees app.remit.email as the visitor.
+- When you add a mailbox, your browser can ask Mozilla for the settings of your provider. Mozilla sees your IP and the domain of your email.
+- Remit asks the registry of a sender's domain when that domain was registered. The registry sees the domain name.
+
+</Section>
+
+<Section title="How it's protected">
+
+The connection between your browser and app.remit.email is encrypted. Cloudflare encrypts what it stores.
+
+Remit also encrypts your mailbox passwords and tokens, with a key made for you. You can protect your account with a passkey or an authenticator app.
+
+</Section>
+
+<Section title="How long it's kept">
+
+- Your mail: as long as the mailbox is connected.
+- A mail you delete for good in Remit leaves Remit and your provider. A mail you delete in another mail program can stay in Remit.
+- Your sign-in: ends 90 days after you last used Remit.
+- The list of sign-ins: 90 days.
+- Invitations and links to reset a password: 30 days after they end.
+- An export of your mail: 30 days.
+- Technical logs: up to 7 days. They hold no email addresses and no mail.
+- Backups: Cloudflare can restore the databases to any moment of the last 30 days, with data you deleted since.
+
+</Section>
+
+<Section title="How to delete it">
+
+**One mailbox.** In Settings, under Accounts, remove the mailbox. Remit deletes its copy of that mail. The mailbox settings, with the encrypted password, and your contacts stay until you delete everything.
+
+**Everything.** In the same place, choose "Delete your Remit account". Remit erases your mail, contacts, settings, filters and calendars. Your mail at your provider stays.
+
+**Your sign-in details.** They stay after "Delete your Remit account". Write to the operator to have them deleted. The operator's email is at the top of this page. <Open />
+
+</Section>
+
+{blocks.googleCalendar && <GoogleCalendar />}
+
+{blocks.googleMail && <GoogleMail />}
