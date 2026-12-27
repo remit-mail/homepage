@@ -3,10 +3,12 @@
 import { operator } from "@/site";
 
 interface Props {
+  address?: string;
   class?: string;
 }
+const { address = operator.email, class: className } = Astro.props;
 ---
 
-<Fragment set:html="<!--email_off-->" /><a href={`mailto:${operator.email}`} class={Astro.props.class}
-  ><slot>{operator.email}</slot></a
+<Fragment set:html="<!--email_off-->" /><a href={`mailto:${address}`} class={className}
+  ><slot>{address}</slot></a
 ><Fragment set:html="<!--/email_off-->" />

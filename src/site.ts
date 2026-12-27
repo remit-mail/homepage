@@ -1,16 +1,19 @@
-// Parts of the text that aren't true yet on app.remit.email. https://github.com/remit-mail/homepage/issues/1 says when
-// each one goes on, and what to change in the text first.
+// Parts of the text that wait until they are true on app.remit.email. https://github.com/remit-mail/homepage/issues/1
+// says when one goes on, and what to change in the text first.
 export const blocks = {
   warnings: false,
-  googleCalendar: false,
-  googleMail: false,
+  googleCalendar: true,
+  googleMail: true,
 };
 
-// Who runs app.remit.email. While one is empty, the pages show an [OPEN] mark there.
+// Who runs app.remit.email. While the name or the email is empty, the pages show an [OPEN] mark there.
+// The email is for questions about privacy, and support is for everything else.
 export const operator = {
-  name: "",
-  email: "",
+  name: "Matthijs van Henten",
+  email: "privacy@remit.email",
+  support: "support@remit.email",
 };
 
-// The day the privacy page goes public or last changed, such as "23 December 2026".
-export const privacyLastChanged = "";
+// The day each page goes public or last changed, such as "23 December 2026".
+export const privacyLastChanged = "27 December 2026";
+export const termsLastChanged = "27 December 2026";
