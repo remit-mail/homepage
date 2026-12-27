@@ -1,0 +1,63 @@
+import EmailLink from "@/components/EmailLink.astro";
+import Open from "@/components/Open.astro";
+import Operator from "@/components/Operator.astro";
+import Section from "@/components/Section.astro";
+import { operator, termsLastChanged } from "@/site";
+
+<div class="prose max-w-2xl">
+
+# Terms
+
+These terms are for app.remit.email. The operator is <Operator field="name" />, who runs it himself as a hobby. Questions go to <EmailLink address={operator.support} />.
+
+It's free, and it's for a small group of people by invitation. There is no promise that it's always there.
+
+Last changed: {termsLastChanged || <Open what="the date this page goes public" />}
+
+</div>
+
+<Section title="What you may do with it">
+
+Use app.remit.email for your own mail and calendar. Connect only mailboxes and calendars that you may use, and keep your sign-in to yourself.
+
+Don't use it to break the law, to send spam or harmful software, to get at someone else's data, or to disturb the service for other people.
+
+</Section>
+
+<Section title="Your mail stays yours">
+
+Your mail, your calendars and everything else you put in Remit stay yours. The operator gets no rights to them. The [privacy page](/privacy) says what Remit does with them and who can see them.
+
+</Section>
+
+<Section title="Remit itself is open source">
+
+The [source code of Remit](https://github.com/remit-mail/reader) is public, under the [MIT license](https://github.com/remit-mail/reader/blob/main/LICENSE). Anyone can run it on their own server. These terms are only for app.remit.email.
+
+</Section>
+
+<Section title="When it stops">
+
+You can stop at any time. The privacy page says [how to delete your data](/privacy#how-to-delete-it).
+
+The operator can stop your account, or all of app.remit.email, at any time. Your mail at your provider stays there.
+
+</Section>
+
+<Section title="No guarantee">
+
+You use app.remit.email as it is, without any guarantee. It can be down, make mistakes or lose data. As far as the law allows, the operator isn't liable for any damage that comes from using it, or from not being able to use it.
+
+</Section>
+
+<Section title="Law">
+
+Dutch law applies to these terms.
+
+</Section>
+
+<Section title="When these terms change">
+
+The new text comes on this page, with the date at the top. Remit sends no message about it. Earlier versions stay public in the [source code of this site](https://github.com/remit-mail/homepage).
+
+</Section>

@@ -1,6 +1,6 @@
 # homepage
 
-Two static pages, `/` and `/privacy`, built with Astro on Fabric's tokens and components. They work without JavaScript, and a visitor's browser asks nothing of another site.
+Three static pages, `/`, `/privacy` and `/terms`, built with Astro on Fabric's tokens and components. They work without JavaScript, and a visitor's browser asks nothing of another site.
 
 ## Rules
 
