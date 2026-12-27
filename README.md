@@ -1,6 +1,6 @@
 # homepage
 
-The homepage of [Remit](https://github.com/remit-mail/reader), at remit.email.
+The homepage of [Remit](https://github.com/remit-mail/reader), at remit.email. Below remit.email/reader/ it serves the manual that GitHub Pages builds from `doc/remit.email` in remit-mail/reader.
 
 ```sh
 npm install

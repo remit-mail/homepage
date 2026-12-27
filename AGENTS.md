@@ -1,6 +1,6 @@
 # homepage
 
-Three static pages, `/`, `/privacy` and `/terms`, built with Astro on Fabric's tokens and components. They work without JavaScript, and a visitor's browser asks nothing of another site.
+Three static pages, `/`, `/privacy` and `/terms`, built with Astro on Fabric's tokens and components. They work without JavaScript, and a visitor's browser asks nothing of another site. Below `/reader/`, `src/worker.ts` serves the reader's manual from GitHub Pages, which builds it from `doc/remit.email` in remit-mail/reader; the Worker gives those pages their own Content-Security-Policy, and the visitor stays on remit.email.
 
 ## Rules
 
