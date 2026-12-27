@@ -43,8 +43,8 @@ const link = "flex min-h-11 items-center hover:underline underline-offset-4";
         <a class={link} href={source}>Source code</a>
         <a class={link} href={`${source}/blob/main/LICENSE`}>MIT license</a>
         {
-          operator.email ? (
-            <EmailLink class={link}>Contact</EmailLink>
+          operator.support ? (
+            <EmailLink address={operator.support} class={link}>Contact</EmailLink>
           ) : (
             <a class={link} href="/privacy">
               Contact
