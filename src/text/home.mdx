@@ -4,6 +4,7 @@ import Section from "@/components/Section.astro";
 import { blocks } from "@/site";
 import GoogleCalendar from "./home-google-calendar.mdx";
 import GoogleMail from "./home-google-mail.mdx";
+import Microsoft from "./home-microsoft.mdx";
 import Warnings from "./home-warnings.mdx";
 
 <div class="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[26rem_minmax(0,1fr)]">
@@ -39,7 +40,7 @@ Remit is open source. You run it on your own server, or you use app.remit.email 
 
 Add more than one mailbox and read them together. They share one list, the unified inbox.
 
-The settings for iCloud, Yahoo, AOL, Fastmail and Gmail are filled in for you. These five ask for an app password, which you create in your account there. On app.remit.email, Gmail also works by signing in with Google instead. For other providers Remit finds the settings, or you type them in. Outlook works on your own server, once you set up signing in with Microsoft there. It doesn't work on app.remit.email.
+The settings for iCloud, Yahoo, AOL, Fastmail and Gmail are filled in for you. These five ask for an app password, which you create in your account there. On app.remit.email, Gmail also works by signing in with Google instead. For other providers Remit finds the settings, or you type them in. Outlook works on your own server, once you set up signing in with Microsoft there.{!blocks.microsoftCalendar && !blocks.microsoftMail && " It doesn't work on app.remit.email."}{blocks.microsoftMail && " On app.remit.email you sign in with Microsoft."}
 
 </Section>
 
@@ -116,3 +117,5 @@ The [privacy page](/privacy) says who can see your mail and how to have it delet
 {blocks.googleCalendar && <GoogleCalendar />}
 
 {blocks.googleMail && <GoogleMail />}
+
+{(blocks.microsoftCalendar || blocks.microsoftMail) && <Microsoft />}

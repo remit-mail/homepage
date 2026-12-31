@@ -1,0 +1,17 @@
+import Section from "@/components/Section.astro";
+
+<Section title="Signing in with Microsoft" id="microsoft-data">
+
+Signing in with Microsoft gives Remit data from your Microsoft account.
+
+- **What Remit reads:** your Microsoft email and the id of your Microsoft account. With an account of work or school that includes the id of your organization. Microsoft sends your name too, and Remit does not store it.
+- **What it's for:** to know which account signed in, and to reach the mail or the calendars that you pick.
+- **What is stored:** the email, the id, and a token to sign in there again. Remit does not store the access tokens, which last only a short time.
+- **How it's protected:** Remit encrypts the token, with a separate key for each person. Cloudflare encrypts the rest.
+- **How long:** until you remove the account from Remit. A backup can hold it for 30 days more.
+
+**How to remove it.** In Settings, under Accounts, remove the account. Remit then deletes the token and its copy of what came from that account. At Microsoft everything stays.
+
+You take back the permission yourself. For a personal account that is on Microsoft's [page with apps](https://account.microsoft.com/privacy/app-access). For one of work or school it's in My Apps, and Microsoft [explains how](https://support.microsoft.com/en-us/accounts-billing/work-school/edit-or-revoke-application-permissions-in-the-my-apps-portal). You can't take back there what your administrator allowed. Taking back the permission doesn't delete the copy in Remit.
+
+</Section>

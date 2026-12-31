@@ -4,6 +4,8 @@ export const blocks = {
   warnings: false,
   googleCalendar: true,
   googleMail: true,
+  microsoftCalendar: false,
+  microsoftMail: false,
 };
 
 // Who runs app.remit.email. While the name or the email is empty, the pages show an [OPEN] mark there.

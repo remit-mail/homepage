@@ -1,0 +1,16 @@
+import Section from "@/components/Section.astro";
+
+<Section title="Outlook calendar data">
+
+If you pick Calendar, Remit gets the calendars in your Microsoft account.
+
+- **What Remit reads:** the list of your calendars, with the name of each and the address of its owner, and the events in them with their guests.
+- **What it's for:** to show your calendars, and to save your own changes and answers at Microsoft.
+- **What is stored:** all this, and changes on their way to Microsoft.
+- **What Remit leaves at Microsoft:** the changes you make. An event that you make in Remit also gets an id from Remit there. Microsoft keeps Remit's request to report changes for 7 days at most.
+- **Who can get it:** the operator and Cloudflare, as described above. An AI assistant can, if you connect one and allow it. The AI service that sorts mail gets nothing from your calendars. An Outlook calendar can't have a secret link in Remit.
+- **How long:** until Remit sees that an event is gone at Microsoft, or until you remove the account from Remit. When you only turn Calendar off for an account, the copy stays. A backup can hold it for 30 days more.
+
+When you remove the account, a change that is still waiting goes too. A change that was already on its way can still arrive at Microsoft.
+
+</Section>
