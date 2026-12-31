@@ -1,0 +1,21 @@
+import Section from "@/components/Section.astro";
+import { blocks } from "@/site";
+import Calendar from "./home-microsoft-calendar.mdx";
+import Mail from "./home-microsoft-mail.mdx";
+
+<Section title="Microsoft data and why it's needed">
+
+On app.remit.email you can sign in with Microsoft. That works with a personal account, such as one of Outlook.com, and with one of work or school. An administrator of your work or school may have to allow it first.
+
+Remit always asks Microsoft for these permissions:
+
+- **Who you are** (`openid profile email`), to know which Microsoft account signed in.
+- **Access while you're away** (`offline_access`), so that you don't have to sign in each time.
+
+{blocks.microsoftCalendar && <Calendar />}
+
+{blocks.microsoftMail && <Mail />}
+
+app.remit.email keeps a copy of what you pick. How to remove that copy, and who else can get it, is on the [privacy page](/privacy#microsoft-data).
+
+</Section>

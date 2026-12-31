@@ -4,6 +4,9 @@ import Section from "@/components/Section.astro";
 import { blocks, privacyLastChanged } from "@/site";
 import GoogleCalendar from "./privacy-google-calendar.mdx";
 import GoogleMail from "./privacy-google-mail.mdx";
+import Microsoft from "./privacy-microsoft.mdx";
+import MicrosoftCalendar from "./privacy-microsoft-calendar.mdx";
+import MicrosoftMail from "./privacy-microsoft-mail.mdx";
 
 <div class="prose max-w-2xl">
 
@@ -101,3 +104,9 @@ Remit also encrypts your mailbox passwords and tokens, with a key made for you. 
 {blocks.googleCalendar && <GoogleCalendar />}
 
 {blocks.googleMail && <GoogleMail />}
+
+{(blocks.microsoftCalendar || blocks.microsoftMail) && <Microsoft />}
+
+{blocks.microsoftCalendar && <MicrosoftCalendar />}
+
+{blocks.microsoftMail && <MicrosoftMail />}
