@@ -15,5 +15,5 @@ export const operator = {
 };
 
 // The day each page goes public or last changed, such as "23 December 2026".
-export const privacyLastChanged = "29 December 2026";
+export const privacyLastChanged = "31 December 2026";
 export const termsLastChanged = "27 December 2026";
